@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>AI จัดตารางอ่านหนังสือ</title>
+<style>
+body {
+  font-family: Arial;
+  background: #f4f6f8;
+  padding: 20px;
+}
+.container {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 720px;
+  margin: auto;
+}
+input {
+  width: 100%;
+  padding: 6px;
+  margin: 4px 0;
+}
+button {
+  padding: 10px;
+  width: 100%;
+  margin-top: 10px;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+}
+.add {
+  background: #2196F3;
+  color: white;
+}
+.calc {
+  background: #4CAF50;
+  color: white;
+}
+.del {
+  background: #f44336;
+  color: white;
+  margin-top: 5px;
+}
+.subject {
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+}
+.subject b {
+  display: block;
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+.result {
+  margin-top: 20px;
+  background: #eef;
+  padding: 10px;
+  border-radius: 5px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+<h2>🤖 AI จัดตารางอ่านหนังสือ</h2>
+
+<label>เวลาว่างต่อวัน (ชั่วโมง)</label>
+<input type="number" id="dailyHours" value="4">
+
+<h3>📚 รายวิชา</h3>
+<div id="subjects"></div>
+
+<button class="add" onclick="addSubject()">➕ เพิ่มวิชา</button>
+<button class="calc" onclick="calculate()">ให้ AI คำนวณ</button>
+
+<div class="result" id="result"></div>
+</div>
+
+<script>
+function addSubject() {
+  const div = document.createElement("div");
+  div.className = "subject";
+  div.innerHTML = `
+    <b contenteditable="true">ชื่อวิชา</b>
+    คะแนนปัจจุบัน
+    <input type="number" class="score" value="50">
+    เหลือก่อนสอบ (วัน)
+    <input type="number" class="days" value="7">
+    ความสำคัญ (1-5)
+    <input type="number" class="importance" value="3">
+    <button class="del" onclick="this.parentElement.remove()">❌ ลบวิชา</button>
+  `;
+  document.getElementById("subjects").appendChild(div);
+}
+
+function calculate() {
+  const dailyHours = Number(document.getElementById("dailyHours").value);
+  const subjects = document.querySelectorAll(".subject");
+
+  if (subjects.length ===
